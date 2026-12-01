@@ -90,7 +90,7 @@ Done, tested, and verified offscreen:
 
 ### 6. Shipping in SigmaOS
 
-- Repository `omacom/folio`, tagged releases, package in `omacom/sigmaos-pkgs` under `pkgbuilds/folio/` with an upstream watch.
+- Repository `omacom/folio`, tagged releases, package in `omacom/omarchy-pkgs` under `pkgbuilds/folio/` with an upstream watch.
 - `install/sigmaos-base.packages`: add `folio`; drop `nautilus`, `nautilus-python` and `sushi` once the previews phase is done (`folio preview` covers Sushi's job). Keep the `gvfs-*` backends.
 - Rename `bin/sigmaos-launch-nautilus` and `-cwd` to `sigmaos-launch-file-manager` and `-cwd`, keeping the old names as wrappers for a release; update the Super+Shift+F bindings, `sigmaos-theme-bg-install`, `sigmaos-install-gaming-retroarch`, the menu example, and the `sigmaos dock` example.
 - Make Folio the default for `inode/directory` in SigmaOS's mimeapps defaults.
