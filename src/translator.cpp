@@ -36,11 +36,11 @@ QString readLanguage(const QString &path) {
     return valid.match(code).hasMatch() ? code : "en";
 }
 
-// The locale Omarchy formats this language with, from its registry, so the
+// The locale SigmaOS formats this language with, from its registry, so the
 // app's numbers and dates match the desktop's (Arabic there uses Western
-// digits); without Omarchy, Qt's own locale for the code.
+// digits); without SigmaOS, Qt's own locale for the code.
 QLocale formatLocale(const QString &language) {
-    QFile registry(qEnvironmentVariable("OMARCHY_PATH") + "/default/i18n/locales.json");
+    QFile registry(qEnvironmentVariable("SIGMAOS_PATH") + "/default/i18n/locales.json");
     if (registry.open(QIODevice::ReadOnly)) {
         const QString name = QJsonDocument::fromJson(registry.readAll()).object()
                                  .value(language).toObject().value("formatLocale").toString();
@@ -68,8 +68,8 @@ QLocale dateLocale(const QLocale &fallback) {
 
 } // namespace
 
-// CLDR cardinal plural categories for whole counts, for Omarchy's languages
-// (the same rules as Omarchy's shell/Commons/Plural.js).
+// CLDR cardinal plural categories for whole counts, for SigmaOS's languages
+// (the same rules as SigmaOS's shell/Commons/Plural.js).
 QString Translator::pluralCategory(const QString &code, long long count) {
     const long long n = count < 0 ? -count : count, n10 = n % 10, n100 = n % 100;
     const bool millions = n != 0 && n % 1000000 == 0;
@@ -198,7 +198,7 @@ void Translator::reload() {
     }
     // Numbers and sorting still follow the UI language, as does mirroring.
     // Dates use their separate locale without changing those defaults.
-    // Numbers aren't grouped, as in Omarchy.
+    // Numbers aren't grouped, as in SigmaOS.
     locale.setNumberOptions(QLocale::OmitGroupSeparator);
     QLocale::setDefault(locale);
     QGuiApplication::setLayoutDirection(locale.textDirection());

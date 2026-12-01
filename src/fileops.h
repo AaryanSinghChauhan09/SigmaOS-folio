@@ -171,7 +171,7 @@ public:
     // detail, labelLimit}, exFAT first.
     Q_INVOKABLE QVariantList formatChoices() const;
     // Erases the disk to one partition of `type` (exFAT by default, as
-    // Omarchy's format-drive makes) named `label`, and mounts it again.
+    // SigmaOS's format-drive makes) named `label`, and mounts it again.
     Q_INVOKABLE void format(const QString &id, const QString &label, const QString &type = QStringLiteral("exfat"));
     // Whether `path` is a disk image to burn onto a drive: an .iso, or a
     // raw .img such as a Raspberry Pi's.
@@ -179,7 +179,7 @@ public:
     // The drives it can be burned onto: {id, title, text, enabled}, where
     // those too small for it say so and aren't enabled.
     Q_INVOKABLE QVariantList burnTargets(const QString &image) const;
-    // Writes the image over the whole disk, then ejects it, as Omarchy's
+    // Writes the image over the whole disk, then ejects it, as SigmaOS's
     // iso2sd does.
     Q_INVOKABLE void burn(const QString &image, const QString &id);
 
@@ -237,7 +237,7 @@ public:
     // "Open with Plain"; empty when none is set up. By the type the listing
     // already knows, so a slow drive is never read for it.
     Q_INVOKABLE static QString defaultAppName(const QString &mime);
-    // The editor Omarchy opens text files in (the command, such as code),
+    // The editor SigmaOS opens text files in (the command, such as code),
     // read as sigmaos-launch-editor reads it.
     static QString sigmaosEditor();
     // Among visible apps ({executable, name}), the name of the one that runs

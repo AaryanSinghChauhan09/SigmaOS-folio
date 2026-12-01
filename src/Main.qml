@@ -70,7 +70,7 @@ ApplicationWindow {
     readonly property bool typing: (!!activePane && activePane.typing) || (!!chooserBar.item && chooserBar.item.typing)
 
     // The process works in the folder the window used last shows, in the
-    // pane used last, for Omarchy's terminal key to open there.
+    // pane used last, for SigmaOS's terminal key to open there.
     onActiveChanged: if (active && activePane) activePane.paneBackend.keepWorkingDirectory()
     onActivePaneChanged: if (active && activePane) activePane.paneBackend.keepWorkingDirectory()
 

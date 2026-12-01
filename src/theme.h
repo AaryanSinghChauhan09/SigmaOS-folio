@@ -8,7 +8,7 @@
 #include <QProcess>
 #include <QTimer>
 
-// The Omarchy palette, followed live. A file manager draws far more surface
+// The SigmaOS palette, followed live. A file manager draws far more surface
 // than a one-tool app, so it reads the whole colors.toml rather than only the
 // accent, and the Material style flips with the theme's light or dark mode.
 class Theme : public QObject {
@@ -35,8 +35,8 @@ class Theme : public QObject {
     Q_PROPERTY(QColor tooltipForeground READ tooltipForeground NOTIFY changed)
     // A folder card's fill: the lighter background, lifted off the pane.
     Q_PROPERTY(QColor folderFill READ folderFill NOTIFY changed)
-    // The system's fixed-width font (Omarchy's pick of font), by its real
-    // family, and how much bigger or smaller than Omarchy's default size the
+    // The system's fixed-width font (SigmaOS's pick of font), by its real
+    // family, and how much bigger or smaller than SigmaOS's default size the
     // system's text is: Folio's sizes are drawn for that default, and scale
     // with it. Followed live once followSystemFont() is called; until then,
     // the application's font at its own size.
@@ -77,7 +77,7 @@ public:
     // it changed (qtengine's font or size), and when fontconfig's own choice
     // of it does (sigmaos-font-set rewrites ~/.config/fontconfig/fonts.conf).
     void followSystemFont();
-    // How much to scale text drawn for Omarchy's default size (11pt) to show
+    // How much to scale text drawn for SigmaOS's default size (11pt) to show
     // it at `points`, kept to what Folio's layout holds.
     static qreal textScaleFor(qreal points);
     // The family fontconfig gives for `family` (an alias like monospace) as

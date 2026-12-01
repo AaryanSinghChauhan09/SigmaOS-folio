@@ -2,7 +2,7 @@ name: Sync translations
 
 # Keeps the 49 translations in step with src/i18n/en.json, and each bundled
 # plugin's plugins/<id>/i18n/en.json, without ever
-# blocking English, the way Omarchy's i18n-sync workflow does. One
+# blocking English, the way SigmaOS's i18n-sync workflow does. One
 # credential-less Muse runner per pending language translates; a
 # credential-less collect job takes only each language's own catalog,
 # validates the result with the catalog tests, and hands it on as a patch;

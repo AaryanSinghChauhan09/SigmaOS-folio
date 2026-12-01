@@ -45,7 +45,7 @@ QString homeName(const QString &name) {
     return name.isEmpty() ? name : name.left(1).toUpper() + name.mid(1);
 }
 
-// Omarchy's own folder reads as the name it goes by.
+// SigmaOS's own folder reads as the name it goes by.
 QString displayName(const QString &name) {
     return name == "sigmaos" ? QStringLiteral("SigmaOS") : name;
 }
@@ -67,7 +67,7 @@ QVariantList parseBookmarks(const QStringList &lines, const QString &home, const
         if (!url.isLocalFile())
             continue;
         const QString path = QDir::cleanPath(url.toLocalFile());
-        // Home's visible folders are already under Home; Omarchy also seeds
+        // Home's visible folders are already under Home; SigmaOS also seeds
         // a few of those as bookmarks for the file dialogs.
         if (listedUnderHome(path, home, hidden) || seen.contains(path) || !QFileInfo(path).isDir())
             continue;
@@ -191,7 +191,7 @@ void Places::refreshPlaces() {
         if (m_hidden.contains(name))
             continue;
         const QString path = m_home + "/" + name;
-        // Omarchy's own folder shows Omarchy's mark.
+        // SigmaOS's own folder shows SigmaOS's mark.
         add(homeName(name), path, icons.value(path, name == "sigmaos" ? QStringLiteral(":/sigmaos.svg") : QStringLiteral("folder")));
     }
 

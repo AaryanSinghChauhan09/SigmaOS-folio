@@ -241,7 +241,7 @@ Every command runs in the plugin's folder, with no input, and with:
 | Variable | Value |
 | --- | --- |
 | `FOLIO_PLUGIN_DIR` | The plugin's folder. |
-| `FOLIO_LANGUAGE` | The language Folio is showing, as Omarchy's code: `en`, `da`, `pt-BR`. Folio translates the text you print itself (see [Translations](#translations)); this is for anything else that should follow the language. |
+| `FOLIO_LANGUAGE` | The language Folio is showing, as SigmaOS's code: `en`, `da`, `pt-BR`. Folio translates the text you print itself (see [Translations](#translations)); this is for anything else that should follow the language. |
 | `FOLIO_TARGET`, `FOLIO_TARGET_NAME` | For an action in a submenu, the chosen item's `id` and `name`. |
 
 Each command starts in a process group of its own, and when it finishes or
@@ -278,7 +278,7 @@ and the values for its `%1`, `%2`…:
 
 Folio looks the template up in the plugin's catalog and fills in the values,
 which it doesn't translate. That way a shell script never handles languages,
-and switching language in Omarchy changes the text at once, without running
+and switching language in SigmaOS changes the text at once, without running
 anything again.
 
 ## Polling
@@ -503,7 +503,7 @@ unknown name or a missing file shows `file`.
 
 ## Translations
 
-A plugin ships its translations as `i18n/<code>.json`, one per Omarchy
+A plugin ships its translations as `i18n/<code>.json`, one per SigmaOS
 language code (`da.json`, `pt-BR.json`), in the same format as Folio's own:
 an object from the English text to its translation. Folio uses the catalog
 for the manifest's labels and titles and the text its commands print, as

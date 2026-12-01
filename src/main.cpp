@@ -1,4 +1,4 @@
-// folio — Omarchy's file manager: airy, keyboard-first, and following the theme.
+// folio — SigmaOS's file manager: airy, keyboard-first, and following the theme.
 
 #include <QDir>
 #include <QFileInfo>
@@ -86,14 +86,14 @@ static int preview(QGuiApplication &app) {
         return 1;
     }
 
-    // Its own app id, so window rules can float it the way Omarchy floats
+    // Its own app id, so window rules can float it the way SigmaOS floats
     // Sushi's previewer.
     app.setDesktopFileName("folio-preview");
 
     Translator translator;
     app.installTranslator(&translator);
     Theme theme;
-    // The system's fixed-width font (Omarchy's pick) and its size, followed
+    // The system's fixed-width font (SigmaOS's pick) and its size, followed
     // live: Folio's own font.
     theme.followSystemFont();
     Thumbnails thumbnails;
@@ -128,7 +128,7 @@ struct Session {
 
     Session() : plugins(translator.language()), windows(&engine, &plugins) {
         // Installed before anything is translated, and every qsTr() binding is
-        // re-evaluated when the Omarchy language changes.
+        // re-evaluated when the SigmaOS language changes.
         QCoreApplication::installTranslator(&translator);
         theme.followSystemFont();
         // Plugins' text follows the language too.
@@ -146,7 +146,7 @@ struct Session {
 int main(int argc, char *argv[]) {
     // `folio chooser`: other apps' Open and Save dialogs. xdg-desktop-portal
     // waits for it as the portal starts, so it mustn't wait on the portal,
-    // as Omarchy's platform theme does; Folio sets its own look anyway.
+    // as SigmaOS's platform theme does; Folio sets its own look anyway.
     const bool chooser = argc > 1 && qstrcmp(argv[1], "chooser") == 0;
     if (chooser)
         qputenv("QT_QPA_PLATFORMTHEME", "generic");

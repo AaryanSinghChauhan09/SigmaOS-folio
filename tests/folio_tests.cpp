@@ -366,7 +366,7 @@ static QStringList catalogProblems(const QString &folder)
         if (code == "en")
             continue;
         if (!codes.contains(code)) {
-            problems << file.fileName() + ": not one of Omarchy's language codes";
+            problems << file.fileName() + ": not one of SigmaOS's language codes";
             continue;
         }
         const QJsonObject catalog = readCatalog(file.filePath(), &problems);
@@ -1806,10 +1806,10 @@ private slots:
         QCOMPARE(model.get(0).value("path").toString(), b.filePath("report.txt"));
     }
 
-    void fileOpsKnowsTheEditorOmarchyOpens()
+    void fileOpsKnowsTheEditorSigmaOSOpens()
     {
         // The editor picked under Setup > Default > Editor, read the way
-        // omarchy-launch-editor reads it: Neovim when none was picked, or
+        // sigmaos-launch-editor reads it: Neovim when none was picked, or
         // when the picked one isn't installed.
         QTemporaryDir home, bin;
         const QByteArray oldHome = qgetenv("HOME"), oldPath = qgetenv("PATH");
@@ -1823,15 +1823,15 @@ private slots:
             write(bin.filePath(name), "#!/bin/sh\n");
             QVERIFY(QFile::setPermissions(bin.filePath(name), QFile::ReadOwner | QFile::ExeOwner));
         }
-        QCOMPARE(FileOps::omarchyEditor(), QString("nvim"));
-        const QString setting = home.filePath(".local/state/omarchy/defaults/editor");
+        QCOMPARE(FileOps::sigmaosEditor(), QString("nvim"));
+        const QString setting = home.filePath(".local/state/sigmaos/defaults/editor");
         QVERIFY(QDir().mkpath(QFileInfo(setting).path()));
         write(setting, "code\n");
-        QCOMPARE(FileOps::omarchyEditor(), QString("code"));
+        QCOMPARE(FileOps::sigmaosEditor(), QString("code"));
         write(setting, "sublime_text\n");
-        QCOMPARE(FileOps::omarchyEditor(), QString("subl"));
+        QCOMPARE(FileOps::sigmaosEditor(), QString("subl"));
         write(setting, "zeditor\n");
-        QCOMPARE(FileOps::omarchyEditor(), QString("nvim"));
+        QCOMPARE(FileOps::sigmaosEditor(), QString("nvim"));
 
         // The handler is named after the app that runs the picked editor,
         // by its executable's name wherever it lives; with none, nothing,
@@ -1851,7 +1851,7 @@ private slots:
         // Named after Neovim, the handler and Neovim's own entry would be two
         // of one name: the handler, the default that follows the picked
         // editor, stands for both. Apps that share a name otherwise stay.
-        const QVariantMap handler{{"id", "omarchy-launch-editor.desktop"}, {"name", "Neovim"}, {"isDefault", true}};
+        const QVariantMap handler{{"id", "sigmaos-launch-editor.desktop"}, {"name", "Neovim"}, {"isDefault", true}};
         const QVariantMap writer{{"id", "libreoffice-writer.desktop"}, {"name", "LibreOffice Writer"}, {"isDefault", false}};
         const QVariantMap neovim{{"id", "nvim.desktop"}, {"name", "Neovim"}, {"isDefault", false}};
         QCOMPARE(FileOps::foldHandlerRepeats({handler, writer, neovim}), QVariantList({handler, writer}));
@@ -5004,7 +5004,7 @@ private slots:
     void placesListEveryFolderInHome()
     {
         QTemporaryDir home;
-        for (const char *dir : {"Work", "Documents", "omarchy", ".config", "project10", "project9"})
+        for (const char *dir : {"Work", "Documents", "sigmaos", ".config", "project10", "project9"})
             QDir(home.path()).mkpath(dir);
         write(home.filePath("notes.txt"), "not a folder");
         auto names = [](const Places &p) {
@@ -5013,7 +5013,7 @@ private slots:
             return list;
         };
         QCOMPARE(names(Places(home.path())),
-                 QStringList({"Documents", "Omarchy", "Project9", "Project10", "Work"}));
+                 QStringList({"Documents", "SigmaOS", "Project9", "Project10", "Work"}));
 
         // The XDG folders have glyphs of their own; Dropbox's mark comes
         // from its plugin.
@@ -5022,10 +5022,10 @@ private slots:
         QCOMPARE(names(withDropbox).at(1), QString("Dropbox"));
         QCOMPARE(withDropbox.places().at(1).toMap().value("icon").toString(), QString("folder"));
         QCOMPARE(withDropbox.places().at(0).toMap().value("icon").toString(), QString("documents"));
-        // Omarchy's folder shows Omarchy's mark, from the app's resources.
-        QCOMPARE(withDropbox.places().at(2).toMap().value("name").toString(), QString("Omarchy"));
-        QCOMPARE(withDropbox.places().at(2).toMap().value("icon").toString(), QString(":/omarchy.svg"));
-        QVERIFY(QFile::exists(":/omarchy.svg"));
+        // SigmaOS's folder shows SigmaOS's mark, from the app's resources.
+        QCOMPARE(withDropbox.places().at(2).toMap().value("name").toString(), QString("SigmaOS"));
+        QCOMPARE(withDropbox.places().at(2).toMap().value("icon").toString(), QString(":/sigmaos.svg"));
+        QVERIFY(QFile::exists(":/sigmaos.svg"));
     }
 
     void placesTellOnlyWhatChanged()
@@ -5053,7 +5053,7 @@ private slots:
             QDir(home.path()).mkpath(dir);
         const QString bookmarks = home.filePath(".config/gtk-3.0/bookmarks");
         QDir().mkpath(QFileInfo(bookmarks).absolutePath());
-        // Omarchy's seeded home folders and a remote bookmark are kept in
+        // SigmaOS's seeded home folders and a remote bookmark are kept in
         // the file but not shown as pins.
         write(bookmarks, QUrl::fromLocalFile(home.filePath("Downloads")).toEncoded() + " Downloads\n"
                          "sftp://studio/srv Studio\n"
@@ -6444,15 +6444,15 @@ private slots:
         objects[at + "nvme0n1p2"] = {{"Block", {{"Device", "/dev/nvme0n1p2"}, {"Drive", nvme}, {"Size", 4'094'655'725'568LL}, {"IdUsage", "crypto"}, {"CryptoBackingDevice", "/"}}},
                                      {"Partition", {{"Table", at + "nvme0n1"}}},
                                      {"Encrypted", {}}};
-        objects[at + "dm_2d0"] = {{"Block", {{"Device", "/dev/dm-0"}, {"Drive", "/"}, {"Size", 4'094'638'948'352LL}, {"IdUsage", "filesystem"}, {"IdLabel", "omarchy-root"}, {"CryptoBackingDevice", at + "nvme0n1p2"}}},
+        objects[at + "dm_2d0"] = {{"Block", {{"Device", "/dev/dm-0"}, {"Drive", "/"}, {"Size", 4'094'638'948'352LL}, {"IdUsage", "filesystem"}, {"IdLabel", "sigmaos-root"}, {"CryptoBackingDevice", at + "nvme0n1p2"}}},
                                   {"Filesystem", {{"MountPoints", QStringList{"/", "/home", "/var/log"}}}}};
         objects[at + "loop0"] = {{"Block", {{"Device", "/dev/loop0"}, {"Drive", "/"}, {"Size", 0}}}, {"Loop", {}}};
         objects[at + "zram0"] = {{"Block", {{"Device", "/dev/zram0"}, {"Drive", "/"}, {"Size", 130'916'810'752LL}}}, {"Swapspace", {}}};
-        objects[at + "sda"] = {{"Block", {{"Device", "/dev/sda"}, {"Drive", usb}, {"Size", 250'148'290'560LL}, {"IdUsage", "filesystem"}, {"IdLabel", "OMARCHY_202611"}, {"CryptoBackingDevice", "/"}}},
+        objects[at + "sda"] = {{"Block", {{"Device", "/dev/sda"}, {"Drive", usb}, {"Size", 250'148'290'560LL}, {"IdUsage", "filesystem"}, {"IdLabel", "SIGMAOS_202611"}, {"CryptoBackingDevice", "/"}}},
                                {"PartitionTable", {{"Type", "gpt"}}}};
-        objects[at + "sda1"] = {{"Block", {{"Device", "/dev/sda1"}, {"Drive", usb}, {"Size", 6'701'465'600LL}, {"IdUsage", "filesystem"}, {"IdLabel", "OMARCHY_202611"}, {"CryptoBackingDevice", "/"}}},
+        objects[at + "sda1"] = {{"Block", {{"Device", "/dev/sda1"}, {"Drive", usb}, {"Size", 6'701'465'600LL}, {"IdUsage", "filesystem"}, {"IdLabel", "SIGMAOS_202611"}, {"CryptoBackingDevice", "/"}}},
                                 {"Partition", {{"Table", at + "sda"}}},
-                                {"Filesystem", {{"MountPoints", QStringList{"/run/media/me/OMARCHY_202611"}}}}};
+                                {"Filesystem", {{"MountPoints", QStringList{"/run/media/me/SIGMAOS_202611"}}}}};
         objects[at + "sda2"] = {{"Block", {{"Device", "/dev/sda2"}, {"Drive", usb}, {"Size", 16'777'216LL}, {"IdUsage", "filesystem"}, {"IdLabel", "ARCHISO_EFI"}, {"CryptoBackingDevice", "/"}}},
                                 {"Partition", {{"Table", at + "sda"}}},
                                 {"Filesystem", {{"MountPoints", QStringList()}}}};
@@ -6472,8 +6472,8 @@ private slots:
         QCOMPARE(system.unlocked, QStringList{at + "nvme0n1p2"});
         const Disk &stick = disks.at(1);
         QCOMPARE(stick.device, QString("/dev/sda"));
-        QCOMPARE(stick.label, QString("OMARCHY_202611"));
-        QCOMPARE(stick.mounts, QStringList{"/run/media/me/OMARCHY_202611"});
+        QCOMPARE(stick.label, QString("SIGMAOS_202611"));
+        QCOMPARE(stick.mounts, QStringList{"/run/media/me/SIGMAOS_202611"});
         QCOMPARE(stick.filesystems, QStringList{at + "sda1"});
         QCOMPARE(stick.size, 250'148'290'560LL);
         QCOMPARE(stick.bus, QString("usb"));
@@ -9065,10 +9065,10 @@ private slots:
         QCOMPARE(passing.folderFill(), QColor("#c0c0c0"));
     }
 
-    // Folio's font is the system's fixed-width one, Omarchy's pick, followed
-    // live: omarchy-font-set rewrites fontconfig's monospace in
+    // Folio's font is the system's fixed-width one, SigmaOS's pick, followed
+    // live: sigmaos-font-set rewrites fontconfig's monospace in
     // ~/.config/fontconfig/fonts.conf, and the window takes it without a
-    // restart. Its size scales Folio's text from Omarchy's default, 11pt.
+    // restart. Its size scales Folio's text from SigmaOS's default, 11pt.
     void themeFollowsTheSystemFont()
     {
         QCOMPARE(Theme::textScaleFor(11), 1.0);
@@ -9113,7 +9113,7 @@ private slots:
         QCOMPARE(QGuiApplication::font().family(), theme.fontFamily());
         QVERIFY(theme.fontFamily() != other);
 
-        // As omarchy-font-set writes it.
+        // As sigmaos-font-set writes it.
         QDir(config.path()).mkpath("fontconfig");
         write(config.filePath("fontconfig/fonts.conf"),
               "<?xml version=\"1.0\"?>\n<!DOCTYPE fontconfig SYSTEM \"fonts.dtd\">\n<fontconfig>\n"
@@ -9387,7 +9387,7 @@ private slots:
         QCOMPARE(problems, QStringList({"pl: %Ln items in %1: one has other placeholders than the English",
                                         "pl: %Ln items: needs exactly the plural forms few, many, one, other",
                                         "pl: Open %1: has other placeholders than the English",
-                                        "xx.json: not one of Omarchy's language codes"}));
+                                        "xx.json: not one of SigmaOS's language codes"}));
     }
 
     void everyCatalogIsCompiledIn()

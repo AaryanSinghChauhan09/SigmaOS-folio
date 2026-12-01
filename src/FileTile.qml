@@ -34,7 +34,7 @@ Item {
     signal activated()
 
     // Pictures and drawings round their corners with the theme: square on
-    // Omarchy's default, softly rounded on themes that round windows.
+    // SigmaOS's default, softly rounded on themes that round windows.
     readonly property real iconRadius: Math.min(10, theme.radius)
 
     // The badge and stand-in color for each kind, from the theme's palette.

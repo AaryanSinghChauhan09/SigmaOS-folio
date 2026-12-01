@@ -2082,7 +2082,7 @@ QVariantList FileOps::foldHandlerRepeats(QVariantList apps) {
     return apps;
 }
 
-// An app's name, except Omarchy's editor handler, which opens text files in
+// An app's name, except SigmaOS's editor handler, which opens text files in
 // the editor picked under Setup > Default > Editor: it's named after that
 // editor (Visual Studio Code, Neovim), found as the app that runs it, rather
 // than its own "Editor".
@@ -2170,7 +2170,7 @@ QVariantList FileOps::appsFor(const QString &path) const {
         auto *info = G_APP_INFO(l->data);
         const QString id = QString::fromUtf8(g_app_info_get_id(info));
         // Hidden apps aren't offered, but the default is always listed,
-        // even a hidden one (Omarchy's editor handler), so it can be named.
+        // even a hidden one (SigmaOS's editor handler), so it can be named.
         if (!g_app_info_should_show(info) && id != defaultId)
             continue;
         const QVariantMap app{{"id", id}, {"name", appName(info)}, {"isDefault", id == defaultId}};
@@ -2223,7 +2223,7 @@ void FileOps::setDefaultApp(const QString &path, const QString &appId) {
 }
 
 void FileOps::openTerminal(const QString &folder) {
-    // xdg-terminal-exec starts the terminal Omarchy is set up with.
+    // xdg-terminal-exec starts the terminal SigmaOS is set up with.
     if (!QProcess::startDetached("xdg-terminal-exec", {"--dir=" + folder}, folder))
         emit failed(tr("Couldn't start a terminal: xdg-terminal-exec isn't installed."));
 }
