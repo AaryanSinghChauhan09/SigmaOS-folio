@@ -1,0 +1,11 @@
+[package]
+name = "sigmaos-folio"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS component: SigmaOS-folio"
+[[bin]]
+name = "sigmaos-folio"
+path = "src/main.rs"
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
