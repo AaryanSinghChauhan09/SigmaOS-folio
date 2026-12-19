@@ -1,6 +1,6 @@
 ---
 name: sigmaos-folio-maintenance
-description: Maintain SigmaOS-folio (sigmaos): Maintain SigmaOS-folio implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-folio (sigmaos): Maintain SigmaOS-folio implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-folio Maintenance & Parity Skill
