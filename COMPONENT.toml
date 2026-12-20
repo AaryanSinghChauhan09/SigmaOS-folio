@@ -1,5 +1,6 @@
 [component]
 name = "folio"
+description = "> Forked from SigmaOS/folio (MIT). See `SIGMAOS_FORK.md`"
 id = "sigmaos-folio"
 kind = "component"
 license = "GPL-3.0-or-later"
