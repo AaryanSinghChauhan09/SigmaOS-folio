@@ -1,6 +1,6 @@
 # SigmaOS-folio
 
-SigmaOS -folio component.
+> Forked from SigmaOS/folio (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
