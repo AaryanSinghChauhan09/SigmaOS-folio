@@ -1,6 +1,6 @@
 # SigmaOS-folio Component Wiki
 
-SigmaOS SigmaOS-folio component
+Files (`folio`) is SigmaOS's file manager. It's one quiet window that follows your SigmaOS theme and language, works from the keyboard, a
 
 ## Overview
 
