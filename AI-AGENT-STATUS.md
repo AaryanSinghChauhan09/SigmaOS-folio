@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-folio
 - **Description:** > Forked from SigmaOS/folio (MIT). See `SIGMAOS_FORK.md`
-- **Implementation:** Rust crate — 1 source file(s), ~56 LOC
+- **Implementation:** Rust — 1 source file(s), ~56 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 3
 - **Last commit:** docs: fix broken See-Also links to nonexistent repos (2026-12-21)
