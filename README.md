@@ -1,7 +1,5 @@
 # SigmaOS folio
 
-> Forked from SigmaOS/folio (MIT). See `SIGMAOS_FORK.md`.
-
 ![Files showing a folder of photos in the grid](docs/grid.png)
 
 Files (`folio`) is SigmaOS's file manager. It's one quiet window that follows your SigmaOS theme and language, works from the keyboard, and never crawls your home folder in the background: folders are read when you open them, and thumbnails are made when a tile needs one, shared with every other app through `~/.cache/thumbnails`.
@@ -57,7 +55,6 @@ o.window("folio-chooser", { tag = "+floating-window" })
 | ![Open, in Pictures with the app's Images filter](docs/chooser-open.png) | ![Save, with the name selected up to its extension](docs/chooser-save.png) |
 
 Two things it leaves out. Some apps add their own choices to a dialog (an encoding, say); those aren't shown, and the app keeps its defaults. And the dialog isn't attached to the app's window: it opens as a window of its own, not over the app.
-
 
 Files is C++ and Qt Quick. `bin/build` compiles it into `build/folio`, and `bin/test` runs the tests. SigmaOS installs it from [sigmaos-pkgs](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs).
 

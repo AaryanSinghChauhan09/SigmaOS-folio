@@ -1,7 +1,5 @@
 # SigmaOS-folio
 
-> Forked from SigmaOS/folio (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-folio` is a SigmaOS component repository. It follows the fleet-wide
