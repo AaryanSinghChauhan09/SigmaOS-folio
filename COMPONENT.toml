@@ -1,6 +1,6 @@
 [component]
 name = "folio"
-description = "> Forked from SigmaOS/folio (MIT). See `SIGMAOS_FORK.md`"
+description = "SigmaOS-folio — File Manager component for SigmaOS."
 id = "sigmaos-folio"
 kind = "component"
 license = "GPL-3.0-or-later"
