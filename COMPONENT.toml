@@ -1,6 +1,6 @@
 [component]
 name = "folio"
-description = "SigmaOS-folio — File Manager component for SigmaOS."
+description = "Files (`folio`) is SigmaOS's file manager. It's one quiet window that follows your SigmaOS theme and language, works from the keyboard, a"
 id = "sigmaos-folio"
 kind = "component"
 license = "GPL-3.0-or-later"
