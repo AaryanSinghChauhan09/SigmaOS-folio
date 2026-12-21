@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS -folio component
+- **Description:** Files (`folio`) is SigmaOS's file manager. It's one quiet window that follows your SigmaOS theme and language, works from the keyboard, a
 - **Working State:** **Implemented (Tests Missing/Unverified)**
 - **Component Metadata:** Name `folio` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
