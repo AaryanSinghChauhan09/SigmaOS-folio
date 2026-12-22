@@ -1,6 +1,6 @@
 # SigmaOS-folio Component Wiki
 
-Files (`folio`) is SigmaOS's file manager. It's one quiet window that follows your SigmaOS theme and language, works from the keyboard, a
+SigmaOS file manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins
 
 ## Overview
 
