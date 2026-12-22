@@ -6,7 +6,7 @@ SigmaOS file manager (`folio`) — keyboard-driven QtQuick file manager with col
 
 SigmaOS-folio is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-folio`
 
 **Depends on:** (none)
 
