@@ -60,7 +60,7 @@ Files is C++ and Qt Quick. `bin/build` compiles it into `build/folio`, and `bin/
 
 ## License
 
-Files is released under the [MIT License](LICENSE).
+GPL-3.0-or-later — see [LICENSE](LICENSE).
 ## Documentation
 
 Wiki documentation is available in the SigmaOS Wiki Staging repository:
