@@ -1,6 +1,6 @@
 [component]
 name = "SigmaOS-folio"
-description = "SigmaOS file manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins"
+description = "File manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins"
 id = "sigmaos-folio"
 kind = "component"
 language = "rust"

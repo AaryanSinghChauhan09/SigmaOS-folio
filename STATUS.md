@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS file manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins
+- **Description:** File manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins
 - **Working State:** **Implemented (Tests Missing/Unverified)**
 - **Component Metadata:** Name `folio` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-folio"
-description = "SigmaOS file manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins"
+description = "File manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins"
 [[bin]]
 name = "sigmaos-folio"
 path = "src/main.rs"

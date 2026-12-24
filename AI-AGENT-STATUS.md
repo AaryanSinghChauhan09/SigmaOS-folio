@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-folio
-- **Description:** SigmaOS file manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins
+- **Description:** File manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins
 - **Implementation:** Rust — 1 source file(s), ~56 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3

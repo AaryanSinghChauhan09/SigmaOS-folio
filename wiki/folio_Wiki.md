@@ -1,6 +1,6 @@
 # SigmaOS-folio Component Wiki
 
-SigmaOS file manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins
+File manager (`folio`) — keyboard-driven QtQuick file manager with column/list/grid views, previews, sidebar, plugins
 
 ## Overview
 
